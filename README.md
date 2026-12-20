@@ -234,13 +234,14 @@ The `NEXT_PUBLIC_*` variables are exposed to browser code. Keep `IPFS_PINNING_KE
 
 ---
 
-## Production Checklist
+## Production Deployment
 
-- [ ] `NEXT_PUBLIC_STELLAR_NETWORK=mainnet`
-- [ ] Update `NEXT_PUBLIC_USDC_ADDRESS` to mainnet SAC
-- [ ] Update `NEXT_PUBLIC_CONTRACT_ID` to mainnet contract
-- [ ] Use HTTPS backend URL
-- [ ] Deploy to Vercel / Docker
+See the [deployment guide](docs/DEPLOYMENT.md) for Vercel/Next.js deployment,
+testnet and mainnet environment variables, security headers, and the mainnet
+go-live checklist.
+
+For common wallet, network, account setup, transaction, and API errors, see the
+[troubleshooting and FAQ guide](docs/TROUBLESHOOTING.md).
 
 ---
 

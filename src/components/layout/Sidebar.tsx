@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LayoutDashboard, Briefcase, Bell, Activity, LogOut, Scale, ShieldCheck, X, Settings, Wallet } from 'lucide-react';
 import { useAuthStore } from '@/lib/hooks/use-auth-store';
 import { useCurrentUser } from '@/lib/hooks/use-current-user';
+import { getMilestoneActions, useParticipantEngagements } from '@/lib/hooks/use-participant-engagements';
 import { shortAddress, cn } from '@/lib/utils';
 import { useTranslations } from '@/lib/i18n';
 import { useMobileSidebar } from './MobileSidebarContext';
@@ -26,8 +27,17 @@ export function Sidebar() {
   const pathname = usePathname();
   const { address, logout } = useAuthStore();
   const { user } = useCurrentUser();
+  const engagementsQuery = useParticipantEngagements();
   const { open, setOpen } = useMobileSidebar();
   const t = useTranslations();
+  const actionCount = useMemo(
+    () =>
+      getMilestoneActions(
+        engagementsQuery.data ?? [],
+        user?.role,
+      ).length,
+    [engagementsQuery.data, user?.role],
+  );
 
   useEffect(() => {
     setOpen(false);
@@ -90,7 +100,12 @@ export function Sidebar() {
               )}
             >
               <Icon className={cn('w-4 h-4', active ? 'text-brand-600' : 'text-gray-400')} />
-              {t(`sidebar.nav.${labelKey}`)}
+              <span className="flex-1">{t(`sidebar.nav.${labelKey}`)}</span>
+              {labelKey === 'overview' && actionCount > 0 && (
+                <span className="min-w-5 h-5 px-1.5 rounded-full bg-brand-600 text-white text-[10px] font-semibold flex items-center justify-center">
+                  {actionCount}
+                </span>
+              )}
             </Link>
           );
         })}

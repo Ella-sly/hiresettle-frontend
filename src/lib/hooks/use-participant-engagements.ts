@@ -19,31 +19,27 @@ export async function fetchParticipantEngagements(
   if (!role || role === "COMPANY") {
     queries.push(
       engagementsApi
-        .list({ companyAddress: address, limit: 200 })
-        .then((r) => r.data),
+        .listAll({ companyAddress: address }),
     );
   }
   if (!role || role === "RECRUITER") {
     queries.push(
       engagementsApi
-        .list({ recruiterAddress: address, limit: 200 })
-        .then((r) => r.data),
+        .listAll({ recruiterAddress: address }),
     );
   }
   if (role === "ARBITER" || role === "ADMIN") {
-    // Arbiter address isn't a filter the API exposes, so fetch all active
+    // Arbiter address isn't a filter the API exposes, so fetch all
     // engagements and filter client-side.
     queries.push(
-      engagementsApi
-        .list({ limit: 200 })
-        .then((r) =>
-          r.data.filter((engagement) => engagement.arbiterAddress === address),
-        ),
+      engagementsApi.listAll().then((engagements) =>
+        engagements.filter((engagement) => engagement.arbiterAddress === address),
+      ),
     );
   }
   if (queries.length === 0) {
     // Fallback: fetch all
-    queries.push(engagementsApi.list({ limit: 200 }).then((r) => r.data));
+    queries.push(engagementsApi.listAll());
   }
 
   const results = await Promise.all(queries);

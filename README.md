@@ -247,3 +247,10 @@ The `NEXT_PUBLIC_*` variables are exposed to browser code. Keep `IPFS_PINNING_KE
 ## License
 
 MIT
+
+---
+
+## Security
+
+See [SECURITY.md](docs/SECURITY.md) for authentication, CSP, wallet security, and
+responsible disclosure instructions.

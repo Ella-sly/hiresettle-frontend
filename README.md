@@ -72,6 +72,11 @@ Soroban actions use `useTxProgress()` with `TxProgressModal`. The modal keeps th
 
 `ProofSubmitForm` supports backend IPFS pinning through a drag-and-drop or file-picker upload, plus manual `ipfs://` or HTTPS proof links.
 
+## Architecture
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the frontend, backend,
+Freighter, Soroban RPC, contract, IPFS, and synchronization boundaries.
+
 ---
 
 ## Project Structure
@@ -199,6 +204,9 @@ npm run dev                   # → http://localhost:3001
 ```
 
 Install [Freighter](https://freighter.app), switch to Testnet, fund a test account at [friendbot.stellar.org](https://friendbot.stellar.org).
+
+For the full wallet and backend setup sequence, see
+[docs/LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md).
 
 ## End-to-end tests
 

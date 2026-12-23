@@ -143,14 +143,14 @@ export function Sidebar() {
   return (
     <>
       {/* Desktop sidebar — always visible at md+ */}
-      <aside className="hidden md:flex w-60 bg-white border-r border-gray-100 flex-col flex-shrink-0">
+      <aside className="dashboard-sidebar hidden md:flex w-60 bg-white border-r border-gray-100 flex-col flex-shrink-0">
         {sidebarContent}
       </aside>
 
       {/* Mobile backdrop */}
       {open && (
         <div
-          className="fixed inset-0 z-40 bg-black/40 md:hidden"
+          className="dashboard-sidebar fixed inset-0 z-40 bg-black/40 md:hidden"
           aria-hidden="true"
           onClick={() => setOpen(false)}
         />
@@ -160,7 +160,7 @@ export function Sidebar() {
       <aside
         id="mobile-sidebar"
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex flex-col w-72 bg-white border-r border-gray-100 md:hidden',
+          'dashboard-sidebar fixed inset-y-0 left-0 z-50 flex flex-col w-72 bg-white border-r border-gray-100 md:hidden',
           'transition-transform duration-300 ease-in-out',
           open ? 'translate-x-0' : '-translate-x-full',
         )}
